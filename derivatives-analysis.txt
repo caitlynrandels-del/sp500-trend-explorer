@@ -1,0 +1,17 @@
+Looking at the actual year-end S&P 500 series (2000–2024) in sp500_year_end.csv alongside regression_demo.py, the derivatives of the empirical series behave nothing like the smooth derivatives of the fitted curves.
+
+1. Discrete First & Second Derivatives of the Empirical Series
+Treating annual steps (Δt = 1 yr) as discrete derivatives:
+
+ * First derivative (Δy / Δt, pts/yr): Across 24 annual steps (2001–2024), the mean change is +190.06 pts/yr, the median is +169.30 pts/yr, and the standard deviation is 466.37 pts/yr—ranging from -926.68 pts/yr (2022) and -565.11 pts/yr (2008) to +1,111.80 pts/yr (2024) and +1,010.11 pts/yr (2021), with 11 sign flips (direction reversals).
+
+ * Second derivative (Δ²y / Δt², pts/yr²): The rate of change in annual movement swings from -1,936.79 pts/yr² in 2022 (after the 2021 surge) to +1,857.01 pts/yr² in 2023 and +890.69 pts/yr² in 2019, with a standard deviation of 680.95 pts/yr².
+
+2. Derivatives of the Fitted Models in regression_demo.py
+In regression_demo.py, the candidate models force rigid derivative structures onto the data:
+
+ * Linear fit (y = a + bx): Has a constant first derivative dy/dt = b and zero second derivative d²y/dt² = 0. Over 2000–2024, fitting y from x gives 164.75 pts/yr, fitting x from y and inverting gives 216.96 pts/yr, and fitting 2000–2008 gives just 8.4 pts/yr versus 289.2 pts/yr on 2009–2024.
+
+ * Exponential fit (y = e^{a + bt}): Has a strictly positive, monotonically increasing derivative dy/dt = b e^{a+bt} whenever b > 0 (continuous rate b ≈ 6.95%/yr, or discrete factor e^b - 1 ≈ 7.2%/yr over 2000–2024, reaching 301.88 pts/yr at 2024, and 597.5 pts/yr if fit on 2009–2024). That guarantees positive curvature (d²y/dt² = b² y > 0) even in years where the actual market drops sharply (such as 2008 at -565.11 pts/yr or 2022 at -926.68 pts/yr).
+
+Because the real series exhibits frequent sign reversals in Δy/Δt and large swings in Δ²y/Δt², a constant-slope or purely convex curve cannot reliably project future market trajectories.
