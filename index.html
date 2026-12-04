@@ -75,11 +75,11 @@ function draw(){
   const idx=Y.map((y,i)=>y>=s&&y<=e?i:-1).filter(i=>i>=0);
   const xs=idx.map(i=>Y[i]),ys=idx.map(i=>P[i]);
   const L=lin(xs,ys),E=expf(xs,ys);
-  const lo=[],hi=[],lin=[],ex=[];
+  const lo=[],hi=[],linPts=[],ex=[];
   for(let y=s;y<=end;y++){
     lo.push({x:y,y:0});
     hi.push({x:y,y:Math.max(L.a+L.b*y,Math.exp(E.a+E.b*y))*1.05});
-    lin.push({x:y,y:L.a+L.b*y});
+    linPts.push({x:y,y:L.a+L.b*y});
     ex.push({x:y,y:Math.exp(E.a+E.b*y)});
   }
   const scope=mode===1;
@@ -93,7 +93,7 @@ function draw(){
     {type:'line',data:lo,borderColor:'transparent',pointRadius:0,fill:false},
     {type:'line',data:hi,borderColor:'transparent',backgroundColor:scope?'rgba(95,217,138,.12)':'rgba(244,114,48,.15)',pointRadius:0,fill:'-1'},
     {type:'line',data:pts,borderColor:scope?'#39e07a':'transparent',borderWidth:scope?2:0,pointRadius:pts.map(p=>p.x>e?0:3),pointBackgroundColor:dot},
-    {type:'line',data:lin,borderColor:scope?'#b7ffd0':'#257de0',borderWidth:2,pointRadius:0},
+    {type:'line',data:linPts,borderColor:scope?'#b7ffd0':'#257de0',borderWidth:2,pointRadius:0},
     {type:'line',data:ex,borderColor:scope?'#39e07a':'#f47230',borderWidth:2,borderDash:[6,4],pointRadius:0}
   ];
   if(ch)ch.destroy();
