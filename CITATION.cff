@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use or reference this work, please cite it as below.
+authors:
+  - family-names: Randels
+    given-names: Caitlyn Connor
+title: "sp500-trend-explorer"
+repository-code: "https://github.com/caitlynrandels-del/sp500-trend-explorer"
+date-released: "2026-12-03"

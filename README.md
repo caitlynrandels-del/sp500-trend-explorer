@@ -23,3 +23,8 @@ python regression_demo.py 2009 2021 5  # zoom into the post-2008 bull run
 ## Data
 
 Year-end closing levels of the S&P 500, which are widely published public figures. Verify them against [FRED series SP500](https://fred.stlouisfed.org/series/SP500) or S&P Dow Jones Indices before relying on them. S&P 500 is a trademark of S&P Dow Jones Indices LLC; this project isn't affiliated with or endorsed by them.
+
+## Copyright / License
+Copyright (c) 2026 Caitlyn Connor Randels. All rights reserved.
+
+Viewing and interacting with the site at https://ccrandels.com/ is permitted. Copying, modifying, redistributing, or reusing the code, design, data, or concepts (including Oroboro, Orb logic, Unified System, and RMF) without written permission is prohibited.
